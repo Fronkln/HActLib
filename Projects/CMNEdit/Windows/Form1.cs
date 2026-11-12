@@ -229,6 +229,7 @@ namespace CMNEdit
                     if (hactInf.Par != null)
                         hactInf.Par.Dispose();
 
+            FileContext.FilePath = dialog.FileName;
             HActDir inf = new HActDir();
             inf.Open(dialog.FileName);
 
