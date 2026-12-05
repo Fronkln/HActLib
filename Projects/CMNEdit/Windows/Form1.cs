@@ -252,6 +252,9 @@ namespace CMNEdit
             if (buf == null)
                 return;
 
+            if (hactInf.Par != null)
+                hactInf.Par.Dispose();
+
             FileContext.Reset();
 
             hactTabs.TabPages.Remove(csvTab);
@@ -1690,6 +1693,7 @@ namespace CMNEdit
             FileContext.Reset();
             FileContext.ActiveFormatEditor = new MEPFormatEditor();
             FileContext.IsMep = true;
+            FileContext.IsOE = true;
 
             hactTabs.TabPages[0].Text = "MEP";
             hactTabs.TabPages.Remove(resPage);
