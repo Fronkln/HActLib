@@ -399,15 +399,17 @@ namespace CMNEdit
 
                     break;
 
-                case "UnknownPropWithString1":
-                    PropertyEditorBuilder.CreateHeader("Unknown Prop");
-                    var unkPropStr1 = prt.Property as MsgPropUnknownPropWString;
+                case "SpecialCommand":
+                    PropertyEditorBuilder.CreateHeader("Special Command");
+                    var unkPropStr1 = prt.Property as MsgPropSpecialCommand;
 
-                    PropertyEditorBuilder.CreateInput("Unknown 1", unkPropStr1.Unk1.ToString(), delegate (string val) { unkPropStr1.Unk1 = ushort.Parse(val); }, NumberBox.NumberMode.Ushort);
-                    PropertyEditorBuilder.CreateInput("Unknown 2", unkPropStr1.Unk2.ToString(), delegate (string val) { unkPropStr1.Unk2 = ushort.Parse(val); }, NumberBox.NumberMode.Ushort);
-                    PropertyEditorBuilder.CreateInput("Unknown 3", unkPropStr1.Unk3.ToString(), delegate (string val) { unkPropStr1.Unk3 = int.Parse(val); }, NumberBox.NumberMode.Int);
-
-                    PropertyEditorBuilder.CreateInput("Unknown String", unkPropStr1.UnknownString.ToString(), delegate (string val) { unkPropStr1.UnknownString = val; });
+                    PropertyEditorBuilder.CreateInput("Flags", unkPropStr1.Flags.ToString(), delegate (string val) { unkPropStr1.Flags = byte.Parse(val); }, NumberBox.NumberMode.Byte);
+                    PropertyEditorBuilder.CreateInput("Command Group", unkPropStr1.CommandGroup.ToString(), delegate (string val) { unkPropStr1.CommandGroup = byte.Parse(val); }, NumberBox.NumberMode.Byte);
+                    PropertyEditorBuilder.CreateInput("Command", unkPropStr1.Command.ToString(), delegate (string val) { unkPropStr1.Command = byte.Parse(val); }, NumberBox.NumberMode.Byte);
+                    PropertyEditorBuilder.CreateInput("Argument", unkPropStr1.Argument.ToString(), delegate (string val) { unkPropStr1.Argument = byte.Parse(val); }, NumberBox.NumberMode.Byte);
+                    PropertyEditorBuilder.CreateInput("Frame", unkPropStr1.TriggerFrame.ToString(), delegate (string val) { unkPropStr1.TriggerFrame = ushort.Parse(val); }, NumberBox.NumberMode.Ushort);
+                    PropertyEditorBuilder.CreateInput("Extra Argument", unkPropStr1.ExtraArgument.ToString(), delegate (string val) { unkPropStr1.ExtraArgument = ushort.Parse(val); }, NumberBox.NumberMode.Ushort);
+                    PropertyEditorBuilder.CreateInput("String Argument", unkPropStr1.StringArgument.ToString(), delegate (string val) { unkPropStr1.StringArgument  = val; });
                     break;
 
                 case "UnknownPropWithString2":

@@ -63,7 +63,12 @@ namespace HActLib
                     writer.Write(brgf.G);
                     break;
                 case UserElementFieldType.RGBA32:
-                    writer.Write((RGBA32)Value);
+                case UserElementFieldType.ARGB32:
+                    var argb = (RGBA32)Value;
+                    writer.Write(argb.A);
+                    writer.Write(argb.R);
+                    writer.Write(argb.G);
+                    writer.Write(argb.B);
                     break;
                 case UserElementFieldType.Float:
                     writer.Write((float)Value);
@@ -116,6 +121,13 @@ namespace HActLib
                     break;
                 case UserElementFieldType.RGBA32:
                     Value = new RGBA32(reader.ReadUInt32(), reader.ReadUInt32(), reader.ReadUInt32(), reader.ReadUInt32());
+                    break;
+                case UserElementFieldType.ARGB32:
+                    uint a = reader.ReadUInt32();
+                    uint r = reader.ReadUInt32();
+                    uint g = reader.ReadUInt32();
+                    uint b = reader.ReadUInt32();
+                    Value = new RGBA32(r,g,b,a);
                     break;
                 case UserElementFieldType.BRG32:
                     uint bb = reader.ReadUInt32();

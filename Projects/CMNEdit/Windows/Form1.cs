@@ -426,13 +426,13 @@ namespace CMNEdit
 
         private void ProcessMSGOOE(MsgOOE msg)
         {
+            ClearEverything();
+
             FileContext.Reset();
             FileContext.ActiveFormatEditor = new MsgFormatEditor();
             FileContext.MsgOOE = msg;
             FileContext.IsMsg = true;
             FileContext.Msg = null;
-
-            ClearEverything();
 
             hactTabs.TabPages.Remove(csvTab);
             hactTabs.TabPages.Remove(resPage);
@@ -468,6 +468,8 @@ namespace CMNEdit
 
         private void ProcessMSG(Msg msg)
         {
+            ClearEverything();
+
             FileContext.Reset();
 
             FileContext.ActiveFormatEditor = new MsgFormatEditor();
@@ -475,8 +477,6 @@ namespace CMNEdit
             FileContext.Msg = msg;
             FileContext.MsgOOE = null;
             FileContext.IsMsg = true;
-
-            ClearEverything();
 
             hactTabs.TabPages.Remove(csvTab);
             hactTabs.TabPages.Remove(resPage);

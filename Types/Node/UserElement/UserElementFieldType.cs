@@ -19,6 +19,8 @@
         BRG32,
         RGBF32,
         BRGF32,
+        ARGB,
+        ARGB32,
         FAnimationCurve,
         AnimationCurve,
     }

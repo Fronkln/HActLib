@@ -1,5 +1,6 @@
 ﻿using CMNEdit.Windows;
 using HActLib;
+using Microsoft.VisualBasic.Logging;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -238,7 +239,10 @@ namespace CMNEdit
         private OECMN GenerateOEHAct()
         {
             OECMN cmn = new OECMN();
-            cmn.SoundInfo = Form1.Instance.SoundInfoOE;
+
+            List<OEElementSE> sounds = GetAllNodes().Cast<TreeViewItemNode>().Select(x => x.HActNode).Where(x => x is OEElementSE).Cast<OEElementSE>().ToList();
+
+            cmn.SoundInfo = sounds.Select(x => (uint)(((x.Cuesheet & 0xFFFF) << 16) | (x.Sound & 0xFFFF))).Distinct().ToArray(); // Form1.Instance.SoundInfoOE;
 
             return cmn;
         }

@@ -95,6 +95,18 @@ namespace CMNEdit
                         });
                     break;
 
+                case UserElementFieldType.ARGB32:
+                    Panel argb32Panel = null;
+
+                    argb32Panel = PropertyEditorBuilder.CreatePanel(fieldName, (RGBA32)field.Value,
+                        delegate (Color col)
+                        {
+                            field.Value = (RGBA32)col;
+                            argb32Panel.BackColor = col;
+                        });
+                    break;
+
+
                 case UserElementFieldType.RGBA32:
                     Panel rgba32Panel = null;
 
