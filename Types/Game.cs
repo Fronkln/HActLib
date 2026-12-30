@@ -27,6 +27,7 @@ namespace HActLib
         LAD7Gaiden,
         LADIW,
         LADPYIH,
-        YK3
+        YK3,
+        STH
     }
 }

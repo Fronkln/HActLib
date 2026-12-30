@@ -12,6 +12,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x71)]
     [ElementID(Game.LADPYIH, 0x71)]
     [ElementID(Game.YK3, 0x71)]
+    [ElementID(Game.STH, 0x71)]
     public class DEElementEquipAsset : NodeElement
     {
         public uint AssetID;

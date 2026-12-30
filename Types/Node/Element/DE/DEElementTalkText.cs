@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0xF7)]
     [ElementID(Game.LADPYIH, 0xF7)]
     [ElementID(Game.YK3, 0xF7)]
+    [ElementID(Game.STH, 0xF7)]
     public class DEElementTalkText : NodeElement
     {
         public uint TalkCategory;

@@ -18,6 +18,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x12)]
     [ElementID(Game.LADPYIH, 0x12)]
     [ElementID(Game.YK3, 0x12)]
+    [ElementID(Game.STH, 0x12)]
     public class DEElementParticle : NodeElement
     {
         public uint ParticleID = 1;

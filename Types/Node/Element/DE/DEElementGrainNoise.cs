@@ -15,6 +15,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x121)]
     [ElementID(Game.LADPYIH, 0x121)]
     [ElementID(Game.YK3, 0x121)]
+    [ElementID(Game.STH, 0x121)]
     public class DEElementGrainNoise : NodeElement
     {
         public float Power = 1;

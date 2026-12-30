@@ -23,12 +23,17 @@ namespace CMNEdit
         public TreeNodeMsgProperty(MsgProp property)
         {
             ContextMenuStrip = Form1.Instance.msgContextProperty;
-
             Property = property;
 
             byte type1 = (byte)((ushort)property.PropType >> 8);
             byte type2 = (byte)((ushort)property.PropType & 0xFF);
             string typeFormat = $"{type1:D}-{type2:D}";
+
+            if (property is MsgPropJumpToPage)
+            {
+                Text = $"Jump To Page ({typeFormat})";
+                return;
+            }
 
             bool isY0 = Form1.curGame >= HActLib.Game.Ishin;
             var propEnumType = isY0 ? typeof(MsgPropTypeY0) : typeof(MsgPropTypeY5);
@@ -47,7 +52,9 @@ namespace CMNEdit
 
                     var camParam = (MsgPropCameraParam)property;
 
-                    if (camParam.Flags1.HasFlag(MsgPropCameraParam.Flag1.MoveCamera))
+                    if (isY0)
+                        Text = camParam.IsPart ? "Camera Param (Companion)" : "Camera Param (Shot)";
+                    else if (camParam.Flags1.HasFlag(MsgPropCameraParam.Flag1.MoveCamera))
                         Text = "Camera Param (Position & Look At)";
                     else if(camParam.Flags1.HasFlag(MsgPropCameraParam.Flag1.MoveCameraInterpolated))
                         Text = "Camera Param (Smooth Position & Look At)";
@@ -76,6 +83,9 @@ namespace CMNEdit
                 var newBranch = (MsgPropScenarioBranching)cloned.Property;
                 newBranch.BranchingEvent = (Property as MsgPropScenarioBranching).BranchingEvent;
             }
+
+            if (cloned.Property is MsgPropJumpToPage jump && Property is MsgPropJumpToPage originalJump)
+                jump.TargetPage = originalJump.TargetPage;
 
             return cloned;
         }

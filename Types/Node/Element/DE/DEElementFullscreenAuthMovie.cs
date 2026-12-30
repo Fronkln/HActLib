@@ -12,6 +12,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x1C5)]
     [ElementID(Game.LADPYIH, 0x1C5)]
     [ElementID(Game.YK3, 0x1C5)]
+    [ElementID(Game.STH, 0x1C5)]
     public class DEElementFullscreenAuthMovie : NodeElement
     {
         public string Movie;

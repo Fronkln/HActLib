@@ -14,12 +14,14 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x172)]
     [ElementID(Game.LADPYIH, 0x172)]
     [ElementID(Game.YK3, 0x172)]
+    [ElementID(Game.STH, 0x172)]
     public class DEElementMotionBlur2 : NodeElement
     {
         public float ShutterSpeed = 30;
         public float BlurLength = 0.2f;
         public int SampleCount = 8;
         public float Unknown = 0.4f;
+        public float Unknown2 = 0.4f;
 
         internal override void ReadElementData(DataReader reader, NodeConvInf inf, GameVersion version)
         {
@@ -30,6 +32,10 @@ namespace HActLib
             //Spotted: LADIW
             if (inf.expectedSize > 44)
                 Unknown = reader.ReadSingle();
+
+            //Spotted: STH
+            if (Version > 0)
+                Unknown2 = reader.ReadSingle();
         }
 
         internal override void WriteElementData(DataWriter writer, GameVersion version, int hactVer)
@@ -40,6 +46,17 @@ namespace HActLib
 
             if (CMN.LastHActDEGame >= Game.LADIW)
                 writer.Write(Unknown);
+
+            if (GetElementVersion(CMN.LastHActDEGame) > 0)
+                writer.Write(Unknown2);
+        }
+
+        public override int GetElementVersion(Game game)
+        {
+            if (CMN.LastHActDEGame < Game.STH)
+                return 0;
+
+            return 1;
         }
 
         public override Node TryConvert(Game input, Game output)

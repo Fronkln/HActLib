@@ -34,6 +34,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0xBB)]
     [ElementID(Game.LADPYIH, 0xBB)]
     [ElementID(Game.YK3, 0xBB)]
+    [ElementID(Game.STH, 0xBB)]
     public class DEElementBattleCommandSpecial : NodeElement
     {
         public BattleCommandSpecialID Type;

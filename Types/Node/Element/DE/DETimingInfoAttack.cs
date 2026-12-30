@@ -34,6 +34,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x4A)]
     [ElementID(Game.LADPYIH, 0x4A)]
     [ElementID(Game.YK3, 0x4A)]
+    [ElementID(Game.STH, 0x4A)]
     public class DETimingInfoAttack : NodeElement
     {
         public TimingInfoAttack Data = new TimingInfoAttack();

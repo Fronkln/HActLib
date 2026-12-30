@@ -15,6 +15,14 @@ namespace HActLib
         Always = 0x2,
     };
 
+    public enum ElementPlayTypeDE4
+    {
+        Unknown,
+        Normal = 0x0,
+        Oneshot = 0x1,
+        Always = 0x2,
+    };
+
 
     public class NodeElement : Node
     {
@@ -23,7 +31,7 @@ namespace HActLib
         public float End;
         public int Version;
         public uint ElementFlag;
-        public ElementPlayType PlayType;
+        public uint PlayType;
         public uint UpdateTimingMode;
 
         public NodeElement()
@@ -51,7 +59,7 @@ namespace HActLib
             if (inf.version > 10)
             {
                 ElementFlag = reader.ReadUInt32();
-                PlayType = (ElementPlayType)reader.ReadUInt32();
+                PlayType = reader.ReadUInt32();
                 UpdateTimingMode = reader.ReadUInt32();
 
                 if (inf.version < 18)
@@ -106,7 +114,7 @@ namespace HActLib
                 writer.Write(new GameTick2(Start).Tick);
                 writer.Write(new GameTick2(End).Tick);
             }
-            writer.Write(Version);
+            writer.Write(GetElementVersion(CMN.LastHActDEGame));
 
             if (hactVer > 10)
             {
@@ -164,6 +172,30 @@ namespace HActLib
         public override float GetEnd()
         {
             return End;
+        }
+
+        public static Type GetPlayTypeEnumForGameVersion(GameVersion version)
+        {
+            if (version < GameVersion.DE4)
+                return typeof(ElementPlayType);
+
+            return typeof(ElementPlayTypeDE4);
+        }
+
+        public static Type GetPlayTypeEnumForGame(Game game)
+        {
+            var version = CMN.GetVersionForGame(game);
+
+            if (version < GameVersion.DE4)
+                return typeof(ElementPlayType);
+
+            return typeof(ElementPlayTypeDE4);
+        }
+
+        //used for write only for now
+        public virtual int GetElementVersion(Game game)
+        {
+            return Version;
         }
     }
 }

@@ -17,6 +17,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x1C)]
     [ElementID(Game.LADPYIH, 0x1C)]
     [ElementID(Game.YK3, 0x1C)]
+    [ElementID(Game.STH, 0x1C)]
     public class DEElementFlowdust : NodeElement
     {
         public uint FlowVersion;

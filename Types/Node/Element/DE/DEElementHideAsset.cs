@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x91)]
     [ElementID(Game.LADPYIH, 0x91)]
     [ElementID(Game.YK3, 0x91)]
+    [ElementID(Game.STH, 0x91)]
     public class DEElementHideAsset : NodeElement
     {
         public AttachmentSlot ID;

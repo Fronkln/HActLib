@@ -498,7 +498,7 @@ namespace HActLib
             if (createdNode != null)
             {
                 createdNode.Guid = Guid.NewGuid();
-                createdNode.PlayType = ElementPlayType.Normal;
+                createdNode.PlayType = (uint)Enum.Parse(NodeElement.GetPlayTypeEnumForGame(Game.Y5), "Normal");
 
                 if (effect is EffectElement)
                     CopyEffectElementData(effect as EffectElement, createdNode);

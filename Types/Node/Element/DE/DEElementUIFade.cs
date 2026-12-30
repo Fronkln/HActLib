@@ -17,6 +17,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x31)]
     [ElementID(Game.LADPYIH, 0x31)]
     [ElementID(Game.YK3, 0x31)]
+    [ElementID(Game.STH, 0x31)]
     public class DEElementUIFade : NodeElement
     {
         public uint Flags = 1;

@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x61)]
     [ElementID(Game.LADPYIH, 0x61)]
     [ElementID(Game.YK3, 0x61)]
+    [ElementID(Game.STH, 0x61)]
     public  class DEElementDivPlay : NodeElement
     {
         public string FileName;

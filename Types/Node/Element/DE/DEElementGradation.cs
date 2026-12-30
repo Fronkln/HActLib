@@ -17,6 +17,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x9)]
     [ElementID(Game.LADPYIH, 0x9)]
     [ElementID(Game.YK3, 0x9)]
+    [ElementID(Game.STH, 0x9)]
     public class DEElementGradation : NodeElement
     {
         public bool IsAnimation;

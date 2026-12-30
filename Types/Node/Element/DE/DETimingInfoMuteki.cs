@@ -24,6 +24,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x7D)]
     [ElementID(Game.LADPYIH, 0x7D)]
     [ElementID(Game.YK3, 0x7D)]
+    [ElementID(Game.STH, 0x7D)]
     public class DETimingInfoMuteki : DETimingInfo
     {
     }

@@ -23,7 +23,9 @@ using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using YakuzaDataTypes;
 using YakuzaDataTypes.MSG;
+using Game = HActLib.Game;
 
 namespace CMNEdit
 {
@@ -93,9 +95,7 @@ namespace CMNEdit
         public Form1()
         {
             InitializeComponent();
-            varPanel.Controls.Clear();
-            varPanel.RowCount = 0;
-            varPanel.RowStyles.Clear();
+            PropertyEditorBuilder.ClearPanel(varPanel);
 
             targetGameCombo.Items.AddRange(Enum.GetNames(typeof(Game)));
             targetGameCombo.SelectedIndex = 6;
@@ -148,13 +148,6 @@ namespace CMNEdit
             }
         }
 
-        private void ClearVarPanel()
-        {
-            varPanel.Controls.Clear();
-            varPanel.RowCount = 0;
-            varPanel.RowStyles.Clear();
-        }
-
         public void ClearEverything()
         {
             SuspendLayout();
@@ -169,7 +162,7 @@ namespace CMNEdit
             nodesTree.Nodes.Clear();
             resTree.Nodes.Clear();
 
-            ClearVarPanel();
+            PropertyEditorBuilder.ClearPanel(varPanel);
 
             ResumeLayout(true);
 
@@ -539,13 +532,6 @@ namespace CMNEdit
             return expanded.ToArray();
         }
 
-        void ClearNodeMenu()
-        {
-            varPanel.Controls.Clear();
-            varPanel.RowStyles.Clear();
-            varPanel.RowCount = 0;
-        }
-
         private void ToggleOutputDEGameList(bool toggle)
         {
             targetGameLbl.Enabled = toggle;
@@ -556,7 +542,7 @@ namespace CMNEdit
         {
             varPanel.SuspendLayout();
 
-            ClearNodeMenu();
+            PropertyEditorBuilder.ClearPanel(varPanel);
 
             System.Diagnostics.Debug.Print(varPanel.RowStyles.Count.ToString());
 
@@ -977,6 +963,12 @@ namespace CMNEdit
                             itemExpDat.Update();
                         });
 
+                    PropertyEditorBuilder.CreateInput("Unknown", itemExpDat.Data.Unknown1.ToString(CultureInfo.InvariantCulture),
+                        delegate (string val)
+                        {
+                            itemExpDat.Data.Unknown1 = Utils.InvariantParse(val);
+                        }, NumberBox.NumberMode.Float);
+
                     PropertyEditorBuilder.CreateButton("Curve", delegate
                     {
                         CurveView myNewForm = new CurveView();
@@ -1124,7 +1116,7 @@ namespace CMNEdit
         private void DeleteSelectedNodes()
         {
             varPanel.SuspendLayout();
-            ClearVarPanel();
+            PropertyEditorBuilder.ClearPanel(varPanel);
             varPanel.ResumeLayout();
 
 
@@ -1765,7 +1757,7 @@ namespace CMNEdit
             elem.Category = AuthNodeCategory.Element;
             elem.ElementKind = HActLib.Internal.Reflection.GetElementIDByName(kind, curGame);
             elem.UpdateTimingMode = 2;
-            elem.PlayType = ElementPlayType.Normal;
+            elem.PlayType = (uint)Enum.Parse(NodeElement.GetPlayTypeEnumForGame(curGame), "Normal");
 
 
             TreeViewItemNode node = nodesTree.SelectedNode as TreeViewItemNode;
@@ -1802,7 +1794,7 @@ namespace CMNEdit
             elem.Category = AuthNodeCategory.Element;
             elem.ElementKind = id;
             elem.UpdateTimingMode = 2;
-            elem.PlayType = ElementPlayType.Normal;
+            elem.PlayType = (uint)Enum.Parse(NodeElement.GetPlayTypeEnumForGame(curGame), "Normal");
 
             TreeViewItemNode node = nodesTree.SelectedNode as TreeViewItemNode;
             TreeViewItemNode parentNode = null;
@@ -2479,9 +2471,7 @@ namespace CMNEdit
         {
             csvVarPanel.SuspendLayout();
 
-            csvVarPanel.Controls.Clear();
-            csvVarPanel.RowCount = 0;
-            csvVarPanel.RowStyles.Clear();
+            PropertyEditorBuilder.ClearPanel(csvVarPanel);
 
             TreeNode selectedNode = e.Node;
             SelectedNodeCsvTree = selectedNode;

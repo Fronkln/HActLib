@@ -233,7 +233,7 @@ namespace HActLib
             if (gameVer == GameVersion.Yakuza6 || gameVer == GameVersion.Yakuza6Demo || gameVer == GameVersion.DE1 || gameVer == GameVersion.DE2)
                 return 18;
 
-            if (gameVer == GameVersion.DE3)
+            if (gameVer >= GameVersion.DE3)
                 return 19;
 
             return 16;

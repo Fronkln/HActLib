@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x124)]
     [ElementID(Game.LADPYIH, 0x124)]
     [ElementID(Game.YK3, 0x124)]
+    [ElementID(Game.STH, 0x124)]
     public class DEElementCharacterSpeed : NodeElement
     {
         public float MaxSpeed;

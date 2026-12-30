@@ -18,6 +18,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x2A)]
     [ElementID(Game.LADPYIH, 0x2A)]
     [ElementID(Game.YK3, 0x2A)]
+    [ElementID(Game.STH, 0x2A)]
     public class DEElementPathOffset : NodeElement
     {
         public Matrix4x4 Matrix = Matrix4x4.Default;

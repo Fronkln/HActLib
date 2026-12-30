@@ -7,6 +7,7 @@ using Yarhl.IO.Serialization;
 using HActLib.Internal;
 using ParLibrary;
 using System.Runtime.CompilerServices;
+using System.Text;
 
 
 namespace HActLib
@@ -59,6 +60,8 @@ namespace HActLib
 
             var binary = new BinaryFormat();
             var writer = new DataWriter(binary.Stream);
+
+            writer.DefaultEncoding = CMN.GetEncodingForGameVersion(cmn.GameVersion);
 
             //we will return to this later
             writer.Write(cmn.Header.Version);
@@ -480,7 +483,7 @@ namespace HActLib
         {
             GameVersion ver = CMN.GetVersionForGame(game);
 
-            if (ver == GameVersion.Yakuza6 || ver == GameVersion.Yakuza6Demo || ver == GameVersion.DE1 || ver == GameVersion.DE2 || ver == GameVersion.DE3)
+            if (ver == GameVersion.Yakuza6 || ver == GameVersion.Yakuza6Demo || ver >= GameVersion.DE1)
                 return true;
 
             return false;
@@ -593,6 +596,8 @@ namespace HActLib
                     return Game.LADIW;
                 case "ladpyih":
                     return Game.LADPYIH;
+                case "sth":
+                    return Game.STH;
             }
 
 
@@ -604,7 +609,7 @@ namespace HActLib
             switch (game)
             {
                 default:
-                    return GameVersion.DE3;
+                    return GameVersion.DE4;
                 case Game.Y1:
                     return GameVersion.PS2;
                 case Game.Y2:
@@ -645,9 +650,18 @@ namespace HActLib
                     return GameVersion.DE3;
                 case Game.YK3:
                     return GameVersion.DE3;
+                case Game.STH:
+                    return GameVersion.DE4;
             }
         }
+        
+        public static Encoding GetEncodingForGameVersion(GameVersion version)
+        {
+            if (version < GameVersion.DE4)
+                return Encoding.GetEncoding(932);
 
+            return Encoding.UTF8;
+        }
 
         public static CMN Read(byte[] buffer, Game game)
         {
@@ -658,11 +672,10 @@ namespace HActLib
                 Reflection.Process();
 
             LastFile = AuthFile.CMN;
+            GameVersion version = GetVersionForGame(game);
 
             DataStream readStream = DataStreamFactory.FromArray(buffer, 0, buffer.Length);
-            DataReader cmnReader = new DataReader(readStream) { Endianness = EndiannessMode.LittleEndian, DefaultEncoding = System.Text.Encoding.GetEncoding(932) };
-
-            GameVersion version = GetVersionForGame(game);
+            DataReader cmnReader = new DataReader(readStream) { Endianness = EndiannessMode.LittleEndian, DefaultEncoding = GetEncodingForGameVersion(version) };
 
             //Only used reading nodes etc, never used in writing
             LastGameVersion = version;

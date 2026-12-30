@@ -22,6 +22,7 @@ namespace HActLib
                     break;
                 case Game.LADPYIH:
                 case Game.YK3:
+                case Game.STH:
                     enumType = typeof(AuthPageConditionsPYIH);
                     break;
 

@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x5E)]
     [ElementID(Game.LADPYIH, 0x5E)]
     [ElementID(Game.YK3, 0x5E)]
+    [ElementID(Game.STH, 0x5E)]
     public class NodeBattleDamage : NodeElement
     {
 

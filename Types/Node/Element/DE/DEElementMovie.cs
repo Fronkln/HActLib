@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x97)]
     [ElementID(Game.LADPYIH, 0x97)]
     [ElementID(Game.YK3, 0x97)]
+    [ElementID(Game.STH, 0x97)]
     public class DEElementMovie : NodeElement
     {
         public int MovieVersion = 0;

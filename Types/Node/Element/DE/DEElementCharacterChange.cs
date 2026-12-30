@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x87)]
     [ElementID(Game.LADPYIH, 0x87)]
     [ElementID(Game.YK3, 0x87)]
+    [ElementID(Game.STH, 0x87)]
     public class DEElementCharacterChange : NodeElement
     {
         public uint CharacterID = 0x1;

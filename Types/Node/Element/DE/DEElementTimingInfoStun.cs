@@ -17,6 +17,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x5F)]
     [ElementID(Game.LADPYIH, 0x5F)]
     [ElementID(Game.YK3, 0x5F)]
+    [ElementID(Game.STH, 0x5F)]
     public class DEElementTimingInfoStun : NodeElement
     {
         public uint Type;

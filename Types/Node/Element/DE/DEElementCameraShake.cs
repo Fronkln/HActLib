@@ -12,6 +12,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x55)]
     [ElementID(Game.LADPYIH, 0x55)]
     [ElementID(Game.YK3, 0x55)]
+    [ElementID(Game.STH, 0x55)]
     public class DEElementCameraShake : NodeElement
     {
         public CameraShakeType Type;

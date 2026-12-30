@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0xBD)]
     [ElementID(Game.LADPYIH, 0xBD)]
     [ElementID(Game.YK3, 0xBD)]
+    [ElementID(Game.STH, 0xBD)]
     public class DEElementStageWarp : NodeElement
     {
         public uint WarpId;

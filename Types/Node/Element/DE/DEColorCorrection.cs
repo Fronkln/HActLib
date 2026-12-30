@@ -17,6 +17,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x16)]
     [ElementID(Game.LADPYIH, 0x16)]
     [ElementID(Game.YK3, 0x16)]
+    [ElementID(Game.STH, 0x16)]
     public class DEElementColorCorrection : NodeElement
     {
         public uint Size;

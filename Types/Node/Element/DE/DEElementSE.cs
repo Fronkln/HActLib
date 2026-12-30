@@ -25,13 +25,15 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x19)]
     [ElementID(Game.LADPYIH, 0x19)]
     [ElementID(Game.YK3, 0x19)]
+    [ElementID(Game.STH, 0x19)]
     public class DEElementSE : NodeElement
     {
         public enum Versions
         {
             Unknown,
             Y7AndBelow,
-            LJAndAbove
+            LJAndAbove,
+            STHAndAbove,
         }
 
         public int SEVer;
@@ -48,8 +50,13 @@ namespace HActLib
         public int Volume;
 
         //Version 2
-        private int Unk1 = -1;
-        private float Unk2 = 1;
+        public int Unk1 = -1;
+        public float Unk2 = 1;
+
+        //Version 3
+        public int Unk3 = -1;
+        public float Unk4 = 1;
+        public int Unk5 = 0;
 
 
         public DEElementSE()
@@ -81,20 +88,29 @@ namespace HActLib
                 Unk1 = reader.ReadInt32();
                 Unk2 = reader.ReadSingle();
             }
+
+            //STH and above
+            if (SEVer == 3)
+            {
+                Unk3 = reader.ReadInt32();
+                Unk4 = reader.ReadSingle();
+                Unk5 = reader.ReadInt32();
+
+                reader.Stream.Position += 8;
+            }
         }
 
         internal override void WriteElementData(DataWriter writer, GameVersion version, int hactVer)
         {
-            bool isVer1 = CMN.LastHActDEGame < Game.LJ;
+            if (CMN.LastHActDEGame < Game.LJ)
+                SEVer = 1;
+            else if (CMN.LastHActDEGame < Game.STH)
+                SEVer = 2;
+            else
+                SEVer = 3;
 
-            if (CMN.VersionGreater(version, GameVersion.Yakuza6Demo))
-            {
-                if (isVer1)
-                    writer.Write(1);
-                else
-                    writer.Write(2);
-            }
 
+            writer.Write(SEVer);
             ushort soundIndexVal = SoundIndex;
 
             if (Unk > 0)
@@ -110,10 +126,19 @@ namespace HActLib
             writer.Write(CustomDecayFarVol);
             writer.Write(Volume);
 
-            if (!isVer1)
+            if (SEVer > 1)
             {
                 writer.Write(Unk1);
                 writer.Write(Unk2);
+            }
+
+            if(SEVer > 2)
+            {
+                writer.Write(Unk3);
+                writer.Write(Unk4);
+                writer.Write(Unk5);
+
+                writer.WriteTimes(0, 8);
             }
         }
 

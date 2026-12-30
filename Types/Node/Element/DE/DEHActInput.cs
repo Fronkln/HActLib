@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0xB7)]
     [ElementID(Game.LADPYIH, 0xB7)]
     [ElementID(Game.YK3, 0xB7)]
+    [ElementID(Game.STH, 0xB7)]
     public class DEHActInput : NodeElement
     {
         public uint InputID;

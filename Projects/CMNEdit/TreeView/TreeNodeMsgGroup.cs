@@ -32,6 +32,21 @@ namespace CMNEdit
             TreeNodeMsgGroup cloned = (TreeNodeMsgGroup)base.Clone();
             cloned.Group = Group.Copy();
 
+            var clonedPages = cloned.Nodes.Cast<TreeNodeMsgEvent>().ToList();
+            var pageCopies = Nodes.Cast<TreeNodeMsgEvent>()
+                .Zip(clonedPages, (original, copy) => (original.Event, copy))
+                .ToDictionary(page => page.Event, page => page.copy.Event);
+
+            foreach (var page in clonedPages)
+            {
+                foreach (TreeNodeMsgProperty property in page.Nodes)
+                {
+                    if (property.Property is MsgPropJumpToPage jump && jump.TargetPage != null
+                        && pageCopies.TryGetValue(jump.TargetPage, out var targetCopy))
+                        jump.TargetPage = targetCopy;
+                }
+            }
+
             return cloned;
         }
     }

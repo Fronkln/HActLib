@@ -232,7 +232,7 @@ namespace HActLib
             input.InputID = 1;
             input.Category = AuthNodeCategory.Element;
             input.ElementKind = Reflection.GetElementIDByName("e_auth_element_hact_input", CMN.LastHActDEGame);
-            input.PlayType = ElementPlayType.Always;
+            input.PlayType = (uint)Enum.Parse(NodeElement.GetPlayTypeEnumForGame(CMN.LastHActDEGame), "Always");
             input.UpdateTimingMode = 2;
 
             input.DecideTick = new GameTick((input.End - input.Start) - 1).Tick;
@@ -627,7 +627,7 @@ namespace HActLib
             {
                 createdNode.Guid = Guid.NewGuid();
                 createdNode.UpdateTimingMode = 2;
-                createdNode.PlayType = ElementPlayType.Normal;
+                createdNode.PlayType = (uint)Enum.Parse(NodeElement.GetPlayTypeEnumForGame(CMN.LastHActDEGame), "Normal");
 
                 if (effect is EffectElement)
                     CopyEffectElementData(effect as EffectElement, createdNode);

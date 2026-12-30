@@ -181,7 +181,7 @@ namespace HActLib
                     dam.Damage = (property as OEAnimPropertySyncDamage).Damage;
                     dam.Damage *= 10; //otherwise mediocre damage in DE
                     dam.ElementKind = Reflection.GetElementIDByName("e_auth_element_battle_damage", game);
-                    dam.PlayType = ElementPlayType.Oneshot;
+                    dam.PlayType = (uint)Enum.Parse(NodeElement.GetPlayTypeEnumForGame(game), "Oneshot");
                     dam.UpdateTimingMode = 2;
                     overrideTiming = true;
 
@@ -198,7 +198,7 @@ namespace HActLib
 
                 if (!overrideTiming)
                 {
-                    deNode.PlayType = ElementPlayType.Normal;
+                    deNode.PlayType = (uint)Enum.Parse(NodeElement.GetPlayTypeEnumForGame(game), "Normal");
                     deNode.UpdateTimingMode = 1;
                 }
             }

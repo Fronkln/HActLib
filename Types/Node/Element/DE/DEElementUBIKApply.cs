@@ -13,6 +13,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x1E6)]
     [ElementID(Game.LADPYIH, 0x1E6)]
     [ElementID(Game.YK3, 0x1E6)]
+    [ElementID(Game.STH, 0x1E6)]
     public class DEElementUBIKApply : NodeElement
     {
         public int Unknown1;

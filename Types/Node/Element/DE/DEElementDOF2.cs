@@ -14,6 +14,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x170)]
     [ElementID(Game.LADPYIH, 0x170)]
     [ElementID(Game.YK3, 0x170)]
+    [ElementID(Game.STH, 0x170)]
     public class DEElementDOF2 : NodeElement
     {
         public bool DisableDof;

@@ -12,6 +12,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0xAB)]
     [ElementID(Game.LADPYIH, 0xAB)]
     [ElementID(Game.YK3, 0xAB)]
+    [ElementID(Game.STH, 0xAB)]
     public class DEElementChromaticAberration : NodeElement
     {
         public int Samples;

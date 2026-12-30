@@ -1,8 +1,10 @@
-﻿using System;
+﻿using HActLib.Internal;
+using System;
 using System.Collections.Generic;
-using Yarhl.IO;
+using System.Text;
 using Yarhl.FileFormat;
-using HActLib.Internal;
+using Yarhl.IO;
+using static HActLib.DEElementSE;
 
 
 namespace HActLib
@@ -13,6 +15,10 @@ namespace HActLib
         public Node Convert(NodeConvInf inf)
         {
             DataReader reader = new DataReader(inf.format.Stream) { Endianness = EndiannessMode.LittleEndian, DefaultEncoding = System.Text.Encoding.GetEncoding(932) };
+
+            if (inf.gameVersion >= GameVersion.DE4)
+                reader.DefaultEncoding = Encoding.UTF8;
+
             long startPos = reader.Stream.Position;
 
             AuthNodeCategory category = 0;

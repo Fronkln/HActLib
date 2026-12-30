@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x54)]
     [ElementID(Game.LADPYIH, 0x54)]
     [ElementID(Game.YK3, 0x54)]
+    [ElementID(Game.STH, 0x54)]
     public class DEElementFaceAnim : NodeElement
     {
         public uint PatternID;

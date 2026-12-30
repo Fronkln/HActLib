@@ -9,6 +9,9 @@ namespace HActLib
     {
         public DEFaceTarget FaceTargetID;
         public byte[] Animation = new byte[256];
+
+        //Stranger Than Heaven
+        public float Unknown1 = 1.0f;
     }
 
     [ElementID(Game.Y6, 0xB3)]
@@ -20,12 +23,13 @@ namespace HActLib
     [ElementID(Game.LADIW, 0xAF)]
     [ElementID(Game.LADPYIH, 0xAF)]
     [ElementID(Game.YK3, 0xAF)]
+    [ElementID(Game.STH, 0xAF)]
     public class DEElementExpressionTarget : NodeElement
     {
         public List<ExpressionTargetData> Data = new List<ExpressionTargetData>();
 
-        private int Unk1;
-        private int Unk2;
+        public int Unk1;
+        public int Unk2;
 
         internal override void ReadElementData(DataReader reader, NodeConvInf inf, GameVersion version)
         {
@@ -43,6 +47,9 @@ namespace HActLib
 
                 dat.FaceTargetID = (DEFaceTarget)reader.ReadUInt32();
                 dat.Animation = reader.ReadBytes(256);
+
+                if (version >= GameVersion.DE4)
+                    dat.Unknown1 = reader.ReadSingle();
 
                 Data.Add(dat);
             }
@@ -72,6 +79,9 @@ namespace HActLib
 
                 writer.Write((uint)dat.FaceTargetID);
                 writer.Write(dat.Animation);
+
+                if (version >= GameVersion.DE4)
+                    writer.Write(dat.Unknown1);
             }
         }
     }

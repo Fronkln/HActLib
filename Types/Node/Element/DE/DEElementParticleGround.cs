@@ -17,6 +17,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x15)]
     [ElementID(Game.LADPYIH, 0x15)]
     [ElementID(Game.YK3, 0x15)]
+    [ElementID(Game.STH, 0x15)]
     public class DEElementParticleGround : NodeElement
     {
         public Vector3 Scale = new Vector3(1, 1, 1);

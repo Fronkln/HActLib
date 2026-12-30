@@ -9,6 +9,18 @@ namespace CMNEdit
 {
     internal static class PropertyEditorBuilder
     {
+        public static void ClearPanel(TableLayoutPanel panel)
+        {
+            Control[] controls = panel.Controls.Cast<Control>().ToArray();
+            panel.Controls.Clear();
+
+            foreach (Control control in controls)
+                control.Dispose();
+
+            panel.RowCount = 0;
+            panel.RowStyles.Clear();
+        }
+
         public static void CreateHeader(string label, float spacing = 0)
         {
             TableLayoutPanel varPanel = null;

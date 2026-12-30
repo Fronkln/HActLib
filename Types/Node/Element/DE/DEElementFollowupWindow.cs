@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x47)]
     [ElementID(Game.LADPYIH, 0x47)]
     [ElementID(Game.YK3, 0x47)]
+    [ElementID(Game.STH, 0x47)]
     public class DEElementFollowupWindow : NodeElement
     {
         public uint Unknown = 0;

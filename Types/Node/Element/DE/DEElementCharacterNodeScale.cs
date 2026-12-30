@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x9E)]
     [ElementID(Game.LADPYIH, 0x9E)]
     [ElementID(Game.YK3, 0x9E)]
+    [ElementID(Game.STH, 0x9E)]
     public class DEElementCharacterNodeScale : NodeElement
     {
         public float HeadScale = 1;

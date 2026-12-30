@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x101)]
     [ElementID(Game.LADPYIH, 0x101)]
     [ElementID(Game.YK3, 0x101)]
+    [ElementID(Game.STH, 0x101)]
     public class DEElementColorCorrectionMask : NodeElement
     {
         public float Hue;

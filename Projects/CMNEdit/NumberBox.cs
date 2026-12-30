@@ -69,7 +69,7 @@ namespace CMNEdit
 
                 case NumberMode.Ushort:
                     ushort us;
-                    return ushort.TryParse(text, out us);
+                    return ushort.TryParse(text, hex ? NumberStyles.HexNumber : NumberStyles.Integer, null, out us);
 
                 case NumberMode.Byte:
                     byte b;

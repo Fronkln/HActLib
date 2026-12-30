@@ -20,8 +20,9 @@ namespace HActLib.Internal
             switch(game)
             {
                 default:
-                    return typeof(LADIWNodeIDs);
+                    return typeof(YK3NodeIDs);
                 case Game.YK3:
+                case Game.STH:
                     return typeof(YK3NodeIDs);
                 case Game.LADPYIH:
                     return typeof(LADPYIHNodeIDs);

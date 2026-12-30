@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x17)]
     [ElementID(Game.LADPYIH, 0x17)]
     [ElementID(Game.YK3, 0x17)]
+    [ElementID(Game.STH, 0x17)]
     public class DEElementScenarioTimeline : NodeElement
     {
         public string TimelineCategory;

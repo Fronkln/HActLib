@@ -25,9 +25,13 @@ namespace HActLib
         /// <summary> Yakuza 7, Lost Judgment, Yakuza 8 </summary>
         DE2,
         /// <summary>
-        /// Pirate
+        /// Pirate, K3
         /// </summary>
         DE3,
+        /// <summary>
+        /// Stranger Than Heaven
+        /// </summary>
+        DE4,
     }
 
 }

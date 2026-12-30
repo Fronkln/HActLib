@@ -15,6 +15,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x107)]
     [ElementID(Game.LADPYIH, 0x107)]
     [ElementID(Game.YK3, 0x107)]
+    [ElementID(Game.STH, 0x107)]
     public class DEElementAssetBreakUID : NodeElement
     {
         public uint Ver;

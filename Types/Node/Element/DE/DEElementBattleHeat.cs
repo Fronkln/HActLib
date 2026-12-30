@@ -12,6 +12,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x99)]
     [ElementID(Game.LADPYIH, 0x99)]
     [ElementID(Game.YK3, 0x99)]
+    [ElementID(Game.STH, 0x99)]
     public class DEElementBattleHeat : NodeElement
     {
         public int HeatChange;

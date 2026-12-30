@@ -23,9 +23,7 @@ namespace CMNEdit
         {
             InitializeComponent();
 
-            varTable.Controls.Clear();
-            varTable.RowCount = 0;
-            varTable.RowStyles.Clear();
+            ClearVarTable();
 
             Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
             ProcessHierarchy();
@@ -226,8 +224,7 @@ namespace CMNEdit
 
         void ClearVarTable()
         {
-            varTable.Controls.Clear();
-            varTable.RowStyles.Clear();
+            PropertyEditorBuilder.ClearPanel(varTable);
             rowCount = 1;
         }
 

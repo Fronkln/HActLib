@@ -18,6 +18,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x1D)]
     [ElementID(Game.LADPYIH, 0x1D)]
     [ElementID(Game.YK3, 0x1D)]
+    [ElementID(Game.STH, 0x1D)]
     public class DEElementRimflash : NodeElement
     {
         public uint RimflashVersion;

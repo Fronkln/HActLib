@@ -13,6 +13,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x68)]
     [ElementID(Game.LADPYIH, 0x68)]
     [ElementID(Game.YK3, 0x68)]
+    [ElementID(Game.STH, 0x68)]
     public class DEElementCharaOut : NodeElement
     {
         public AuthReturnType ReturnType;

@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x4D)]
     [ElementID(Game.LADPYIH, 0x4D)]
     [ElementID(Game.YK3, 0x4D)]
+    [ElementID(Game.STH, 0x4D)]
     public class DEElementBattleSlide : NodeElement
     {
         public int SlideType = 0;

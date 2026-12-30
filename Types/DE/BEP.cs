@@ -128,7 +128,7 @@ namespace HActLib
             CMN.LastFile = AuthFile.BEP;
             CMN.LastGameVersion = ver;
 
-            DataWriter writer = new DataWriter(new DataStream()) { Endianness = EndiannessMode.LittleEndian };
+            DataWriter writer = new DataWriter(new DataStream()) { Endianness = EndiannessMode.LittleEndian, DefaultEncoding = CMN.GetEncodingForGameVersion(ver) };
             writer.Write("_PEB", false, maxSize: 4);
             writer.Write(2);
             writer.Write(2);

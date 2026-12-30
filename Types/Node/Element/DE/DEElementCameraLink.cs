@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x63)]
     [ElementID(Game.LADPYIH, 0x63)]
     [ElementID(Game.YK3, 0x63)]
+    [ElementID(Game.STH, 0x63)]
     public class DEElementCameraLink : NodeElement
     {
         public uint LinkFlags;

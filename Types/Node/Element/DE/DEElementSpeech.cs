@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x8E)]
     [ElementID(Game.LADPYIH, 0x8E)]
     [ElementID(Game.YK3, 0x8E)]
+    [ElementID(Game.STH, 0x8E)]
     public class DEElementSpeech : NodeElement
     {
         public uint SpeechVersion;

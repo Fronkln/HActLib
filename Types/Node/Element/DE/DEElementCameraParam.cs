@@ -17,6 +17,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x1)]
     [ElementID(Game.LADPYIH, 0x1)]
     [ElementID(Game.YK3, 0x1)]
+    [ElementID(Game.STH, 0x1)]
     public class DEElementCameraParam : NodeElement
     {
         public uint ParamFlags;

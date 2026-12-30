@@ -16,6 +16,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0xB8)]
     [ElementID(Game.LADPYIH, 0xB8)]
     [ElementID(Game.YK3, 0xB8)]
+    [ElementID(Game.STH, 0xB8)]
     public class DEHActInputBarrage : NodeElement
     {
         public uint InputID;

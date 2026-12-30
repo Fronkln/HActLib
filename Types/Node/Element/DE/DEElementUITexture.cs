@@ -14,6 +14,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x33)]
     [ElementID(Game.LADPYIH, 0x33)]
     [ElementID(Game.YK3, 0x33)]
+    [ElementID(Game.STH, 0x33)]
     public class DEElementUITexture : NodeElement
     {
         public uint UITexFlags = 0x1;

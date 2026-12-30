@@ -26,6 +26,7 @@ namespace HActLib
     [ElementID(Game.LADIW, 0x5C)]
     [ElementID(Game.LADPYIH, 0x5C)]
     [ElementID(Game.YK3, 0x5C)]
+    [ElementID(Game.STH, 0x5C)]
     public class DEElementSpeedControl : NodeElement
     {
         public SpeedType Type;
